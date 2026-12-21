@@ -4,4 +4,4 @@
 
 **Ver la maqueta 3D:** https://bahia79apartasuite-afk.github.io/manillas/
 
-Cada color identifica el canal por el que llegó la reserva. Colores propuestos, pendientes de confirmar.
+Azul Booking, rosada Airbnb, amarilla Expedia, morada reserva directa y roja visitantes.
