@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manillas de recepción · Bahía 79</title>
-<meta name="description" content="Maqueta 3D de las manillas de recepción de Bahía 79: cada color identifica el plan del huésped.">
+<meta name="description" content="Maqueta 3D de las manillas de recepción de Bahía 79: cada color identifica el canal de la reserva.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Bahía 79">
 <meta property="og:title" content="Manillas de recepción · Bahía 79">
-<meta property="og:description" content="Maqueta 3D: cada color identifica el plan del huésped. Toca una manilla para ver qué incluye.">
-<meta property="og:url" content="https://bahia79apartasuite-afk.github.io/manillas/">
-<meta property="og:image" content="https://bahia79apartasuite-afk.github.io/manillas/portada.jpg">
+<meta property="og:description" content="Booking, Airbnb, Expedia, directo y más: cada color identifica por dónde llegó la reserva.">
+<meta property="og:url" content="https://bahia79apartasuite-afk.github.io/manillas/?v=2">
+<meta property="og:image" content="https://bahia79apartasuite-afk.github.io/manillas/portada.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,12 +56,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd35c;outline-offset:3p
 .counter{position:absolute;left:calc(-1 * clamp(16px,4vw,48px));right:calc(-1 * clamp(16px,4vw,48px));bottom:0;height:150px;background:var(--sand)}
 .counter::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:var(--lip)}
 .counter span{position:absolute;inset:auto 0 34px;text-align:center;font-family:Archivo,sans-serif;font-weight:700;color:#6b5539}
-.grid{position:absolute;inset:0 0 120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.grid{position:absolute;inset:0 0 120px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .cell{background:none;border:0;padding:8px 0;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:14px;min-height:44px}
 .cell:hover{background:rgba(255,255,255,.05)}
 .cell.on{background:rgba(255,255,255,.09)}
 .pers{position:relative;width:180px;height:150px;perspective:800px}
-@media (max-width:820px){.pers{width:140px;height:120px}}
+@media (max-width:1500px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{min-height:760px!important}}@media (max-width:820px){.pers{width:140px;height:120px}}
 .shadow{position:absolute;left:30px;right:30px;bottom:-4px;height:14px;border-radius:50%;background:rgba(0,0,0,.3)}
 .cell.on .shadow{background:rgba(0,0,0,.45)}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .3s;transform:rotateX(-16deg) scale(.95)}
@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd35c;outline-offset:3p
   .hero{grid-template-columns:minmax(0,1fr)}
   .stage-big{height:320px;order:-1}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stage{min-height:900px}
+  .stage{min-height:1060px!important}
 }
 </style>
 </head>
@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd35c;outline-offset:3p
   <div class="hero">
     <div>
       <h1>Manillas de recepción</h1>
-      <p>Cada color identifica el plan del huésped. Así recepción, restaurante, bar y seguridad saben de un vistazo a qué tiene acceso cada persona.</p>
+      <p>Cada color identifica por dónde llegó la reserva: Booking, Airbnb, Expedia, directo y los demás canales que manejamos en LobbyPMS.</p>
       <a class="cta" href="#maqueta">Ver maqueta 3D
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
@@ -112,15 +112,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd35c;outline-offset:3p
     <div class="stage-big" id="heroStage" role="img" aria-label="Manilla de Bahía 79 girando en 3D"></div>
   </div>
   <div class="cover-foot">
-    <span>Propuesta de colores por plan</span>
+    <span>Propuesta de colores por canal de reserva</span>
     <span>Diciembre 2026</span>
   </div>
 </header>
 
 <main class="mock" id="maqueta">
   <section class="left">
-    <h2>Manillas por color</h2>
-    <p>Toca una manilla para ver qué incluye.</p>
+    <h2>Manillas por canal</h2>
+    <p>Toca una manilla para ver a qué canal corresponde.</p>
     <div class="stage">
       <div class="counter"><span>Mostrador de recepción</span></div>
       <div class="grid" id="grid"></div>
@@ -130,19 +130,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd35c;outline-offset:3p
     <div class="head">
       <div class="swatch" id="pSwatch"></div>
       <div>
-        <div class="kicker" id="pColor">Manilla azul</div>
-        <h3 id="pName">Todo incluido</h3>
+        <div class="kicker" id="pColor"></div>
+        <h3 id="pName"></h3>
       </div>
     </div>
     <p id="pDesc"></p>
     <div>
-      <div class="sub">Acceso con esta manilla</div>
+      <div class="sub">En LobbyPMS aparece como</div>
       <ul class="acc" id="pAcc"></ul>
     </div>
     <div style="margin-top:auto">
       <div class="sub">Todas las manillas</div>
       <div class="chips" id="chips"></div>
-      <p class="note" style="margin-top:14px">Categorías y colores de ejemplo, pendientes de confirmar con el hotel.</p>
+      <p class="note" style="margin-top:14px">El color de la manilla muestra el canal, no el pago. En el calendario de LobbyPMS los colores significan otra cosa: amarillo sin pagos, azul pago parcial, verde pagada. Colores propuestos, pendientes de confirmar.</p>
     </div>
   </aside>
 </main>
@@ -152,24 +152,30 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd35c;outline-offset:3p
 <script>
 {
   const DATA = [
-    { id:'ti', short:'Todo incluido', name:'Todo incluido', colorName:'azul', color:'#1f6fe5', ink:'#ffffff',
-      desc:'Huésped alojado con comidas, bebidas y snacks incluidos durante toda la estadía.',
-      access:['Restaurante buffet y a la carta','Bar y bebidas nacionales','Piscina y playa','Snacks entre comidas'] },
-    { id:'mp', short:'Media pensión', name:'Media pensión', colorName:'amarilla', color:'#f5c518', ink:'#2a2200',
-      desc:'Huésped alojado con desayuno y cena incluidos. Bebidas y almuerzo se cobran aparte.',
-      access:['Desayuno buffet','Cena','Piscina y playa','Bar con cargo a la habitación'] },
-    { id:'sa', short:'Solo alojamiento', name:'Solo alojamiento', colorName:'blanca', color:'#f2f2ee', ink:'#1b2b30',
-      desc:'Huésped alojado sin plan de comidas. Todo consumo se carga a la habitación.',
-      access:['Habitación y zonas comunes','Piscina y playa','Consumos con cargo a la habitación'] },
-    { id:'pd', short:'Pasadía', name:'Pasadía (día de sol)', colorName:'naranja', color:'#ff7a1a', ink:'#2b1200',
-      desc:'Visitante de un día, sin habitación. Debe salir antes del cierre de la pasadía.',
-      access:['Piscina y playa','Almuerzo incluido en el pasadía','Sin acceso a zona de habitaciones'] },
-    { id:'vip', short:'VIP', name:'VIP', colorName:'negra', color:'#1a1a1f', ink:'#e8c46a',
-      desc:'Huésped preferente: suites, aniversarios, clientes frecuentes o invitados de gerencia.',
-      access:['Todo lo de todo incluido','Bebidas importadas','Zona y camastros VIP','Salida tardía según disponibilidad'] },
-    { id:'ni', short:'Menores', name:'Menores de edad', colorName:'rosada', color:'#ff5fa2', ink:'#2b0716',
-      desc:'Se entrega a niños y adolescentes, junto con la manilla del plan de sus padres.',
-      access:['Mismo plan que el adulto responsable','Sin venta de bebidas alcohólicas','Club de niños'] }
+    { id:'bk', short:'Booking', name:'Booking.com', colorName:'azul', color:'#0a55c4', ink:'#ffffff',
+      desc:'Reservas que llegan por Booking.com.',
+      access:['Booking.com'] },
+    { id:'ab', short:'Airbnb', name:'Airbnb', colorName:'coral', color:'#ff4f5e', ink:'#ffffff',
+      desc:'Reservas que llegan por Airbnb.',
+      access:['Airbnb'] },
+    { id:'ex', short:'Expedia', name:'Expedia', colorName:'amarilla', color:'#ffc72c', ink:'#1b1b3a',
+      desc:'Reservas que llegan por Expedia.',
+      access:['Expedia'] },
+    { id:'di', short:'Directo', name:'Directo (recepción)', colorName:'verde', color:'#1f9d45', ink:'#ffffff',
+      desc:'Reservas hechas directamente con el hotel, sin intermediario.',
+      access:['RECEPCION'] },
+    { id:'we', short:'Web y redes', name:'Página web y redes', colorName:'morada', color:'#8b3fd6', ink:'#ffffff',
+      desc:'Reservas del motor de la página web, el chat automático, los anuncios y las redes sociales.',
+      access:['Booking Engine (motor de la página web, no es Booking.com)','Lucidbot','GOOGLE ADS','FACEBOOK ADS','INSTAGRAM Y FACEBOOK','Anuncios de Meta'] },
+    { id:'al', short:'A-L', name:'Canal A-L', colorName:'blanca', color:'#f2f2ee', ink:'#1b2b30',
+      desc:'Reservas que entran por el canal A-L.',
+      access:['A-L'] },
+    { id:'yl', short:'Y-L', name:'Canal Y-L', colorName:'turquesa', color:'#19c5c9', ink:'#062b2d',
+      desc:'Reservas que entran por el canal Y-L.',
+      access:['Y-L'] },
+    { id:'ot', short:'Otros', name:'Otros canales', colorName:'negra', color:'#1a1a1f', ink:'#e8c46a',
+      desc:'Canales de poco uso: D-R y los canales propios de las habitaciones 24, 28 y 29.',
+      access:['D-R','Canal de la habitación 24','Canal de la habitación 28','Canal de la habitación 29'] }
   ];
   const WORD = 'BAHIA·79';
 
@@ -252,7 +258,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd35c;outline-offset:3p
     $('pAcc').innerHTML = '';
     d.access.forEach(a => { const li = document.createElement('li'); li.textContent = a; $('pAcc').appendChild(li); });
   }
-  pick('ti');
+  pick('bk');
 }
 </script>
 </body>
